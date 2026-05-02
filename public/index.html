@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" href="styles.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produccion Lograda</title>
+</head>
+<style>
+th, td {
+  
+  padding: 4px;
+  text-align: left;
+}
+
+th {
+  background-color: #eee;
+}
+</style>
+<body>
+    <div style="text-align: center;">
+       <img src="Thursday.JPG" width="100" />	
+    </div>
+	<div style="text-align: center;">
+       <h1>Produccion lograda por departamento</h1>	    
+	</div>
+	<hr>
+			    <table class="tabla-avances">
+			    	  <thead>
+				    	<tr> 
+			    			<th>Depto</th>
+			    		    <th>Nombre</th>
+			    	    	<th>Pares</th>
+			    	        <th>Meta</th>
+			    	        <th>Dif.</th>	
+			    	    </tr>
+			          </thead>
+			          <tbody id="tbody">      
+			         </tbody>
+			    </table><br><br>
+    <div style="text-align: center;">
+		<button class="boton-actualizar" onclick="cargar()">Actualizar</button>
+	</div>
+	<div id="ultimaActualizacion" style="text-align:center; margin-top:10px; font-size:14px; color:#555;"></div>
+	<script>
+		async function cargar(){
+			  try {
+					const res = await fetch('/api/cargar');
+					const data = await res.json();
+
+					const tbody = document.getElementById("tbody");
+					tbody.innerHTML = "";
+
+					data.forEach(item => {
+					const fila = document.createElement("tr");
+
+					fila.innerHTML = `
+						<td>${item.AS_CODDEP}</td>
+						<td>${item.AS_NOMDEP}</td>
+						<td>${item.AS_PARPRO}</td>
+						<td>${item.AS_META}</td>
+						<td>${item.AS_DIFERE}</td>
+					`;
+
+					tbody.appendChild(fila);
+					});
+
+					// Fecha y hora actual
+					const ahora = new Date();
+
+                    const fecha = ahora.toLocaleDateString('es-MX');
+                    const hora = ahora.toLocaleTimeString('es-MX');
+
+                     document.getElementById("ultimaActualizacion").innerText =
+                     `Ultima actualizacion ${fecha} ${hora}`;
+
+				} catch (error) {
+					console.error(error);
+					alert("Error al cargar datos");
+				}
+		}
+	</script>
+</body>
+</html>

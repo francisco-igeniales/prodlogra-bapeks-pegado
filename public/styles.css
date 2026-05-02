@@ -1,0 +1,20 @@
+.boton-actualizar {
+    background-color: #0070f3;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.boton-actualizar:hover {
+    background-color: #005bb5;
+}
+
+.tabla-avances {
+  border: 1px solid black;
+  width: 50%;
+  margin: 0 auto;
+}
